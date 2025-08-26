@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Countdown Project</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="bubbles"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <audio id="voice-message" src="assets/pesan-suara.mp3"></audio>
+
+  <div class="container">
+
+    <div class="chat-bubble">
+      <img src="assets/sticker_aku.png" alt="Stiker foto diri" class="chat-sticker">
+      <div>
+        I love the way you bring joy and passion into your PLP.  
+        Semangatt Sayangkuu. Keep shining, my love, aku selalu bangga dan sayang sama kamu.  
+        I Love Youu 🤍
+      </div>
+    </div>
+
+    <div class="box-container countdown-box">
+      <h1>Countdown Menuju Hari Spesial</h1>
+
+      <div id="countdown">
+        <div class="time-box">
+          <span id="days">0</span>
+          <div class="label">Hari</div>
+        </div>
+        <div class="time-box">
+          <span id="hours">0</span>
+          <div class="label">Jam</div>
+        </div>
+        <div class="time-box">
+          <span id="minutes">0</span>
+          <div class="label">Menit</div>
+        </div>
+        <div class="time-box">
+          <span id="seconds">0</span>
+          <div class="label">Detik</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box-container message-slider">
+      <button class="slider-btn prev-btn"></button>
+      <div class="slides-viewport">
+        <div class="slides-container">
+          <div class="slide"><p>DAY 1: “Setiap langkah kecilmu hari ini adalah bukti bahwa kamu luar biasa. Aku selalu percaya padamu, my love.”</p></div>
+          <div class="slide"><p>DAY 2: “Semangatmu adalah cahaya. Aku bangga melihatmu menjalani semua ini dengan senyum. I love you, always.”</p></div>
+          <div class="slide"><p>DAY 3: “Kamu tidak sekadar mengajar, kamu sedang menanam bibit kebaikan. That’s the beauty I see in you.”</p></div>
+          <div class="slide"><p>DAY 4: “Ketulusanmu membuat setiap harimu berarti. Aku sayang kamu, lebih dari kata bisa ungkapkan.”</p></div>
+          <div class="slide"><p>DAY 5: “Stay cheerful, my love. Dunia butuh senyum indahmu hari ini dan selamanya.”</p></div>
+          <div class="slide"><p>DAY 6: “Setiap kali kamu berdiri di depan kelas, aku tahu kamu sedang menciptakan keajaiban. I love you so deeply.”</p></div>
+          <div class="slide"><p>DAY 7: “Kamu itu kuat, tapi tetap lembut. Dan di situlah indahnya kamu.”</p></div>
+          <div class="slide"><p>DAY 8: “I’m proud of you, darling. Keep shining baby, aku akan selalu jadi penggemar terbesarmu.”</p></div>
+          <div class="slide"><p>DAY 9: “Love, jangan lupa, keberadaanmu memberi impact besar. I lovee youu to the moon”</p></div>
+          <div class="slide"><p>DAY 10: “Aku suka caramu menikmati proses, penuh ceria. You make teaching look like art.”</p></div>
+          <div class="slide"><p>DAY 11: “Setiap hari aku jatuh cinta lagi padamu.”</p></div>
+          <div class="slide"><p>DAY 12: “Keep going, sayangku. Aku ada di sini, selalu bersamaa disetiap langkahmu dengan doa dan cinta.”</p></div>
+          <div class="slide"><p>DAY 13: “Kamu adalah alasan aku percaya pada hal-hal indah dalam mahakarya. I love you, endlessly.”</p></div>
+          <div class="slide"><p>DAY 14: “Peluk dari jauh untukmu. Semoga hari ini semanis senyummu, love.”</p></div>
+          <div class="slide"><p>DAY 15: “Halfway through, dan aku makin bangga padamu. You’re doing amazing, my love.”</p></div>
+          <div class="slide"><p>DAY 16: “Aku jatuh cinta pada caramu berjuang dengan ceria. It’s beautiful, just like you.”</p></div>
+          <div class="slide"><p>DAY 17: “Love, hari ini aku ingin bilang: kamu inspirasiku. Dan aku mencintaimu lebih dalam dari kemarin.”</p></div>
+          <div class="slide"><p>DAY 18: “Setiap kali kamu mengajar, kamu menulis kisah indah di hati murid sman 2.”</p></div>
+          <div class="slide"><p>DAY 19: “Aku beruntung bisa menyayangimu. I love you with all my soul.”</p></div>
+          <div class="slide"><p>DAY 20: “Kamu kuat, kamu tulus, kamu luar biasa. Dan aku selalu di sisimu, dalam doa dan cinta.”</p></div>
+          <div class="slide"><p>DAY 21: “Semoga hari ini penuh tawa untukmu, sayang. You deserve all the happiness in the world.”</p></div>
+          <div class="slide"><p>DAY 22: “Tak ada kata cukup untuk menggambarkan betapa bangganya aku ke kamuu babyy. I love you infinitely.”</p></div>
+          <div class="slide"><p>DAY 23: “Kamu bukan hanya mengajar, kamu sedang menyentuh masa depan dengan cintamu.”</p></div>
+          <div class="slide"><p>DAY 24: “Aku ingin kamu tahu, in my eyes u always cutiee. Always, my love.”</p></div>
+          <div class="slide"><p>DAY 25: “Setiap senyummu hari ini adalah doa yang aku panjatkan. I love you, deeply and endlessly.”</p></div>
+          <div class="slide"><p>DAY 26: “Love, jangan pernah ragu pada dirimu. You are stronger and brighter than you realize.”</p></div>
+          <div class="slide"><p>DAY 27: “Kamu menjadikan hari-hari penuh warna. Aku bersyukur bisa mencintai kamuu 🫶”</p></div>
+          <div class="slide"><p>DAY 28: “Hari ini, aku mauu bilang lagi: I love you. Dan aku akan mengulangnya setiap hari tanpa bosan.”</p></div>
+          <div class="slide"><p>DAY 29: “Semangatmu membuatku falling in love deeper babyy. Aku bangga jadi orang yang ada di sisimu.”</p></div>
+          <div class="slide"><p>DAY 30: “You made it, my lovee. 30 days penuh cahaya, penuh semangat, penuh cinta. Aku akan selalu mendukungmu, mencintaimu with all of my heartt today, tomorrow, and forever.”</p></div>
+        </div>
+      </div>
+      <button class="slider-btn next-btn"></button>
+    </div>
+    
+    <div class="box-container timeline-section">
+      <h2>✨ Our Best Memories ✨</h2>
+      
+      <div class="my-version-container">
+        <div class="my-version-box">
+          <span class="my-version-text">My Version</span>
+        </div>
+      </div>
+
+      <div class="timeline-container">
+
+        <div class="timeline-item">
+          <div class="timeline-image">
+            <div class="photo-placeholder"><span>Klik untuk lihat</span></div>
+            <img src="assets/photo1.jpg" alt="Our first memory" />
+          </div>
+          <div class="timeline-content">
+            <p>My first gift for uu, its always be my favorite, senyum kamuu, bahagia nyaa kitaa, ekspresi seneng kamuu masii membekas di pikiran akuu 🤗🥰</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-image">
+            <div class="photo-placeholder"><span>Klik untuk lihat</span></div>
+            <img src="assets/photo2.jpg" alt="Our second memory" />
+          </div>
+          <div class="timeline-content">
+            <p>Our first proper datee 🥰, akuu senengg bangettt disini ekspresi kamuu menyinari semuaa di aquarium, and then kamuu cantikk bangett pake bajuu putih</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-image">
+            <div class="photo-placeholder"><span>Klik untuk lihat</span></div>
+            <img src="assets/photo3.jpg" alt="Our third memory" />
+          </div>
+          <div class="timeline-content">
+            <p>akuu selaluu ingett momen setiap ekspresi senyum kamuu dapett gift dari akuu, and then akuu ingin melihatnyaa lagii, dann kagetnyaa akuu in this scene we get our first.... 😘</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-image">
+            <div class="photo-placeholder"><span>Klik untuk lihat</span></div>
+            <img src="assets/photo4.jpg" alt="Our fourth memory" />
+          </div>
+          <div class="timeline-content">
+            <p>one of thee best favorite birthday celebrate with favorite personn, akuu senengg banget momenn di setiap detiknyaa, mamm enyakk unboxing giftt, semuanyaaa aku ingett dan senengg bangett 🫶🤗</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-image">
+            <div class="photo-placeholder"><span>Klik untuk lihat</span></div>
+            <img src="assets/photo5.jpg" alt="Our fifth memory" />
+          </div>
+          <div class="timeline-content">
+            <p>salah satuu photobooth yangg aku sukaa sampaii sekarangg, sebelum kesinii kitaa naik sepedaa barengg, momenn yang engaa akan aku lupakan babee 🥺</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-image">
+            <div class="photo-placeholder"><span>Klik untuk lihat</span></div>
+            <img src="assets/photo6.jpg" alt="Our sixth memory" />
+          </div>
+          <div class="timeline-content">
+            <p>momen merayakann akuu keterimaa pkl 🥺, babee makasii yahh, akuu terharuu bangett, disinii kamuu udaa proper bangettt akuu senengg jugaa, and ur first flower 🤗🥰, honorable mention: ppt kamuu tentang akuu jugaa masii terharuu 🥺</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-image">
+            <div class="photo-placeholder"><span>Klik untuk lihat</span></div>
+            <img src="assets/photo7.jpg" alt="Our seventh memory" />
+          </div>
+          <div class="timeline-content">
+            <p>kaloo inii, akuu yang merayakan barengg calon istrikuuu, its my first too celebrate my birthday with my lovee, akuu engaa akan melupakan momen indah inii, i lovee youu so muchh 💞</p>
+          </div>
+        </div>
+        
+        <div class="timeline-ender">
+          <p>🤍 Our journey will keep going until it leads us to marriage. 🤍</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="chat-bubble right-point">
+      <div>
+        My lovee, aku begitu bangga sama kamuu 🫶. What you’ve done is more than just finishing PLP, juga membuktikan luar biasanyaa kamuu, terimakasii sayang atass semangatt, ketulusan, dan senyuman yang selalu kamuu pancarkan. kamu telah memberi cahaya, dan menginspirasi banyak hati. I love you, deeply and endlessly 🤍🤍
+      </div>
+      <img src="assets/sticker_lain.png" alt="Stiker foto lain" class="chat-sticker">
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
